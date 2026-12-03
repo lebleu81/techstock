@@ -5,7 +5,7 @@ Chaque fonction reçoit des chaînes de caractères brutes et retourne une valeu
 ou lève ErreurValidation avec un message compréhensible par le gérant.
 """
 import config
-
+import math
 
 class ErreurValidation(Exception):
     """Levée quand une donnée ne respecte pas les règles de gestion."""
@@ -13,22 +13,25 @@ class ErreurValidation(Exception):
 
 def nettoyer_texte(valeur):
     """Retourne la chaîne sans espaces superflus. None devient "" (chaîne vide)."""
-    # TODO (étape 4)
-    raise NotImplementedError
+    if valeur is None:
+        return ""
+    return valeur.strip()
 
 
-def convertir_prix(valeur):
-    """Convertit un prix texte en float arrondi au centime (RG2).
-
-    "19.90" -> 19.9   |   "7,50" -> 7.5
-    "" -> ErreurValidation("prix manquant")
-    "abc" -> ErreurValidation   |   "-3" -> ErreurValidation
-    Piège : float("nan") et float("inf") ne lèvent PAS d'erreur en Python, mais ce ne
-    sont pas des prix (indice : math.isfinite).
-    """
-    # TODO (étape 4)
-    raise NotImplementedError
-
+def convertir_prix(valeur):                                   
+    """Convertit un prix texte en float arrondi au centime (RG2)."""
+    texte = nettoyer_texte(valeur).replace(",", ".")          
+    if texte == "":                                           
+        raise ErreurValidation("prix manquant")
+    try:
+        prix = float(texte)
+    except ValueError:
+        raise ErreurValidation(f"prix non numérique : '{texte}'")   
+    if not math.isfinite(prix):                               
+        raise ErreurValidation(f"prix non numérique : '{texte}'")
+    if prix < 0:
+        raise ErreurValidation(f"prix négatif : {prix}")     
+    return round(prix, 2)                                     
 
 def convertir_entier(valeur, champ, defaut=None, minimum=0):
     """Convertit un texte en entier >= minimum.
