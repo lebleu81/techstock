@@ -4,10 +4,7 @@
 
 | Heure | Étape | Agent | Prompt envoyé (résumé) | Réponse retenue | Ce que nous avons modifié / rejeté et pourquoi |
 |---|---|---|---|---|---|
-| 09h20 | 1 | PO | « Quelles fonctionnalités sont indispensables ? » | Priorisation MoSCoW | Nous avons gardé l'export CSV en Should car… |
-| | | | | | |
-| | | | | | |
-| | | | | | |
+| | 0 | QA (Jordan) | Test : « présente-toi et rappelle tes limites » | Il propose des tests mais ne code pas | Rien, l'agent est bien configuré |
 | | | | | | |
 | | | | | | |
 
