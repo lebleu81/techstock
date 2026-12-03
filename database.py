@@ -65,20 +65,28 @@ def rechercher_produits(connexion, mot_cle):
 
 def modifier_quantite(connexion, produit_id, quantite):
     """Met à jour le stock d'un produit. Pas de commit()."""
-    # TODO (étape 6)
-    raise NotImplementedError
+    connexion.execute(
+        "UPDATE produits SET quantite = ? WHERE id = ?",
+        (quantite, produit_id),
+    )
 
 
 def inserer_vente(connexion, produit_id, date_vente, quantite, prix_unitaire):
     """Insère une vente. Pas de commit()."""
-    # TODO (étape 6)
-    raise NotImplementedError
+    curseur = connexion.execute(
+        "INSERT INTO ventes (produit_id, date_vente, quantite, prix_unitaire) "
+        "VALUES (?, ?, ?, ?)",
+        (produit_id, date_vente, quantite, prix_unitaire),
+    )
+    return curseur.lastrowid
 
 
 def produits_en_alerte(connexion):
     """Produits dont quantite <= seuil_alerte (RG6), du plus faible stock au plus élevé."""
-    # TODO (étape 6)
-    raise NotImplementedError
+    curseur = connexion.execute(
+        "SELECT * FROM produits WHERE quantite <= seuil_alerte ORDER BY quantite ASC"
+    )
+    return curseur.fetchall()
 
 
 def chiffre_affaires_total(connexion):
