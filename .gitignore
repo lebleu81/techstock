@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Base de données générée (recréée par le script)
+*.db
+
+# Exports générés (le dossier est gardé grâce à .gitkeep)
+exports/*
+!exports/.gitkeep
+
+# Éditeurs / OS / Agents locaux
+.vscode/
+.idea/
+.agents/
+Repartition_Equipe_TechStock.pdf
+.DS_Store
+Thumbs.db
