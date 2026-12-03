@@ -6,6 +6,8 @@ Règles :
 - c'est ICI (et seulement ici) que l'on valide en base avec connexion.commit(),
   ou que l'on annule avec connexion.rollback() en cas d'erreur.
 """
+import csv
+
 import config
 import csv_service
 import database
@@ -21,8 +23,17 @@ def lire_csv_verifie(chemin, colonnes):
     sont présentes dans l'en-tête. Sinon, lève ErreurMetier en nommant les colonnes
     manquantes. Retourne la liste des lignes.
     """
-    # TODO (étape 4)
-    raise NotImplementedError
+    lignes = csv_service.lire_csv(chemin)
+    if lignes:
+        entete = list(lignes[0].keys())
+    else:
+        with open(chemin, encoding="utf-8", newline="") as f:
+            entete = next(csv.reader(f, delimiter=config.SEPARATEUR), [])
+
+    manquantes = [col for col in colonnes if col not in entete]
+    if manquantes:
+        raise ErreurMetier(f"Colonnes manquantes : {', '.join(manquantes)}")
+    return lignes
 
 
 def importer_produits(connexion, chemin=config.CSV_PRODUITS):
