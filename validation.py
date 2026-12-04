@@ -39,18 +39,28 @@ def convertir_entier(valeur, champ, defaut=None, minimum=0):
     champ  : nom du champ, utilisé dans les messages d'erreur ("quantite", "seuil_alerte"…)
     defaut : valeur retournée si le texte est vide ; si defaut est None, une valeur vide est une erreur.
     """
-    # TODO (étape 4)
-    raise NotImplementedError
-
+    texte = nettoyer_texte(valeur)
+    if texte == "":
+        if defaut is None:
+            raise ErreurValidation(f"{champ} manquant")
+        return defaut
+    try:
+        nombre = int(texte)
+    except ValueError:
+        raise ErreurValidation(f"{champ} non entier : '{texte}'")
+    if nombre < minimum:
+        raise ErreurValidation(f"{champ} inférieur à {minimum} : {nombre}")
+    return nombre
 
 def normaliser_categorie(valeur):
     """Retourne la forme officielle de la catégorie grâce à config.CATEGORIES.
 
     "  ecran " -> "Écran". Catégorie inconnue -> ErreurValidation.
     """
-    # TODO (étape 4)
-    raise NotImplementedError
-
+    texte = nettoyer_texte(valeur).lower()
+    if texte not in config.CATEGORIES:
+        raise ErreurValidation(f"catégorie inconnue : '{texte}'")
+    return config.CATEGORIES[texte]
 
 def valider_produit(ligne):
     """Transforme une ligne brute de produits.csv en NOUVEAU dictionnaire propre et typé.
@@ -60,8 +70,33 @@ def valider_produit(ligne):
     Lève ErreurValidation au premier problème rencontré.
     Attention : une ligne incomplète contient des valeurs None (voir cours 2.4).
     """
-    # TODO (étape 4)
-    raise NotImplementedError
+    reference = nettoyer_texte(ligne["reference"]).upper()
+    if reference == "":
+        raise ErreurValidation("référence manquante")
+
+    nom = nettoyer_texte(ligne["nom"])
+    if nom == "":
+        raise ErreurValidation("nom manquant")
+
+    categorie = normaliser_categorie(ligne["categorie"])
+    prix = convertir_prix(ligne["prix"])
+    quantite = convertir_entier(ligne["quantite"], "quantite")
+    seuil_alerte = convertir_entier(ligne["seuil_alerte"], "seuil_alerte",
+                                    defaut=config.SEUIL_ALERTE_DEFAUT)
+
+    fournisseur = nettoyer_texte(ligne["fournisseur"])
+    if fournisseur == "":
+        fournisseur = config.FOURNISSEUR_DEFAUT
+
+    return {
+        "reference": reference,
+        "nom": nom,
+        "categorie": categorie,
+        "prix": prix,
+        "quantite": quantite,
+        "seuil_alerte": seuil_alerte,
+        "fournisseur": fournisseur,
+    }
 
 
 # ---------------------------------------------------------------- BONUS (étape 6)
